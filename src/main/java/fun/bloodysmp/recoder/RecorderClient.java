@@ -16,20 +16,20 @@ public final class RecorderClient implements ClientModInitializer {
                 .then(ClientCommandManager.literal("start").executes(context -> {
                     try {
                         RecorderManager.start();
-                        context.getSource().sendFeedback(Component.literal("§c● REC §7Mic + player voice recording started."));
+                        context.getSource().sendFeedback(Component.literal("§c● REC §7Recording started."));
                         return 1;
-                    } catch (Exception exception) {
-                        context.getSource().sendFeedback(Component.literal("§cRecoder: " + message(exception)));
+                    } catch (Exception e) {
+                        context.getSource().sendFeedback(Component.literal("§cRecoder: " + message(e)));
                         return 0;
                     }
                 }))
                 .then(ClientCommandManager.literal("stop").executes(context -> {
                     try {
                         String path = RecorderManager.stop();
-                        context.getSource().sendFeedback(Component.literal("§aSaved recording: §f" + path));
+                        context.getSource().sendFeedback(Component.literal("§aSaved: §f" + path));
                         return 1;
-                    } catch (Exception exception) {
-                        context.getSource().sendFeedback(Component.literal("§cRecoder: " + message(exception)));
+                    } catch (Exception e) {
+                        context.getSource().sendFeedback(Component.literal("§cRecoder: " + message(e)));
                         return 0;
                     }
                 }))
@@ -41,18 +41,15 @@ public final class RecorderClient implements ClientModInitializer {
                 }))
             )
         );
-
-        HudRenderCallback.EVENT.register((graphics, tickCounter) -> {
+        HudRenderCallback.EVENT.register((drawContext, tickCounter) -> {
             if (RecorderManager.isRecording()) {
-                graphics.drawString(Minecraft.getInstance().font,
+                drawContext.drawString(Minecraft.getInstance().font,
                     Component.literal("● REC"), 8, 8, 0xFFFF3333, true);
             }
         });
     }
 
-    private static String message(Exception exception) {
-        return exception.getMessage() == null
-            ? exception.getClass().getSimpleName()
-            : exception.getMessage();
+    private static String message(Exception e) {
+        return e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
     }
 }

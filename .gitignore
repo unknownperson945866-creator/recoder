@@ -1,13 +1,5 @@
-# Gradle
-.gradle/
-build/
-out/
-
-# IDE
-.idea/
+/.gradle/
+/build/
+/run/
 *.iml
-.vscode/
-
-# Local files
-run/
-*.log
+.idea/

@@ -1,27 +1,29 @@
 # Recoder
 
-Clean rebuild for Minecraft Fabric 1.21.11, Java 21 bytecode, and Simple Voice Chat 2.6.25.
+Fabric client mod for Minecraft 1.21.11. Records Simple Voice Chat PCM into a standard WAV file.
 
-## Intended features
-- Capture the local microphone stream through the Simple Voice Chat client API.
-- Capture received player voice through the Simple Voice Chat client API.
-- Mix both streams into a WAV recording.
-- Show a visible in-game recording indicator.
-- Provide start, stop, and status controls.
-- Save recordings in the game's `voice-recordings` directory.
-
-## Build environment
+## Requirements
 - Minecraft 1.21.11
-- Fabric Loader 0.18.1
+- Fabric Loader 0.18.1+
 - Fabric API 0.141.1+1.21.11
-- Simple Voice Chat 2.6.25
-- Java bytecode target 21
-- Loom 1.19.2 / Gradle 9.8 build runtime
+- Java 21
+- Simple Voice Chat Fabric 1.21.11 / API 2.6.25
 
-## Status
-This repository is being rebuilt from a clean source tree. A CI build only verifies compilation and packaging; microphone capture, incoming audio, audio mixing, and Android/Zalith operation must be tested in-game before the mod is called ready.
+## Commands
+- `/recorder start` — start a combined recording.
+- `/recorder stop` — finalize the WAV file.
+- `/recorder status` — show recorder state.
 
-Recording other players should only be done with their knowledge and consent. The recording indicator is intended to remain visible while recording.
+Files are saved to `voice-recordings/` in the Minecraft game directory. A red REC indicator is shown while recording.
 
-## Upstream credit and licence
-The project was informed by the GPL-3.0 project [simple-voice-chat-recording](https://github.com/AnimalRacional/simple-voice-chat-recording) by owmiao and Nalien. See `LICENSE` and `NOTICE`. Future adapted upstream code must retain its copyright notices and comply with GPL-3.0.
+## Audio behavior
+The mod captures the local microphone's outgoing PCM event and incoming decoded player-voice events exposed by the Simple Voice Chat API. It mixes them into one 48 kHz, 16-bit mono WAV file. It does not capture arbitrary Android system audio or audio from unrelated apps.
+
+## Build
+Use JDK 21 and run `gradle clean build`. The JAR is written to `build/libs/`.
+
+## Consent
+Inform everyone in the voice conversation and obtain their agreement before recording. Keep the visible REC indicator enabled and stop if anyone withdraws consent.
+
+## License
+GPL-3.0-or-later. See `LICENSE` and `NOTICE`. The initial design was informed by the GPL-licensed Simple Voice Chat Recording project; upstream attribution and license terms are retained.

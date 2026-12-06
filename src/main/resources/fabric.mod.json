@@ -3,8 +3,8 @@
   "id": "recoder",
   "version": "${version}",
   "name": "Recoder",
-  "description": "Client-side WAV recorder for Simple Voice Chat.",
-  "authors": ["Recoder contributors", "Upstream recording design: owmiao, Nalien"],
+  "description": "Client-side PCM WAV recorder for Simple Voice Chat.",
+  "authors": ["Recoder contributors", "AnimalRacional (upstream inspiration)"],
   "license": "GPL-3.0-or-later",
   "environment": "client",
   "entrypoints": {
@@ -12,8 +12,8 @@
     "voicechat": ["fun.bloodysmp.recoder.voice.RecorderVoicechatPlugin"]
   },
   "depends": {
-    "fabricloader": ">=${loader_version}",
-    "fabric": ">=${fabric_api_version}",
+    "fabricloader": ">=0.18.1",
+    "fabric": ">=0.141.1+1.21.11",
     "minecraft": "=1.21.11",
     "java": ">=21",
     "voicechat": ">=2.6.25"
