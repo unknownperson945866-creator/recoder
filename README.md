@@ -1,30 +1,47 @@
-# Recoder — Simple Voice Chat Recorder
+# Recoder — Fabric Simple Voice Chat Recorder
 
-A Fabric client-side recorder for Minecraft 1.21.11 and Simple Voice Chat API 2.6.25, designed to run in desktop and Android Java launchers such as Zalith.
+Recoder is a client-side Fabric mod targeting **Minecraft 1.21.11**, **Java 21**, and **Simple Voice Chat 2.6.25**. It is intended for desktop and Android Java launchers, including Zalith Launcher.
 
-## Current implementation
+## Recording features
 
-- Uses the Simple Voice Chat client API.
-- Captures local microphone PCM frames and received player voice PCM frames.
-- Combines both sources into one 48 kHz, 16-bit mono WAV timeline.
-- Uses a visible in-game recording indicator.
-- Local commands: `/recorder start`, `/recorder stop`, and `/recorder status`.
-- Saves files under `.minecraft/voice-recordings/`.
+- Captures the local microphone audio from Simple Voice Chat's client microphone event.
+- Captures incoming player voice from Simple Voice Chat's client receive events.
+- Mixes the PCM streams into one 48 kHz, 16-bit mono WAV file.
+- Uses a background writer thread so file I/O does not run inside voice-chat callbacks.
+- Displays a persistent `● REC` HUD indicator while recording.
+- Commands: `/recorder start`, `/recorder stop`, and `/recorder status`.
+- Saves recordings to `.minecraft/voice-recordings/`.
 
-## Important
+## Compatibility
 
-This is an early port/reimplementation stage. It has not yet been validated in Zalith or against a live server. Do not treat the first CI build as proof of runtime audio compatibility. Recording other players should only be used with their knowledge and consent; the in-game indicator is always shown while recording.
+| Component | Target |
+|---|---|
+| Minecraft | 1.21.11 |
+| Java bytecode | 21 |
+| Fabric Loader | 0.18.1 or newer |
+| Fabric API | 0.141.1+1.21.11 |
+| Simple Voice Chat | Fabric 1.21.11 — 2.6.25 |
+| Loom | 1.14.10 |
+| Gradle | 9.2.0 |
 
 ## Build
 
-Requires JDK 21 and Gradle 8.14.3 or compatible.
+Use JDK 21 and Gradle 9.2.0:
 
 ```bash
-gradle build
+gradle clean build --no-daemon
 ```
 
-The remapped mod jar will be in `build/libs/`.
+The remapped mod JAR is produced in `build/libs/`.
+
+## Notes and limitations
+
+- Simple Voice Chat provides unencoded signed 16-bit PCM to the client events. The recorder currently writes that audio to a single mixed WAV timeline.
+- The WAV writer assumes the standard 48 kHz voice-chat stream and 20 ms audio frames. Actual operation must still be verified in-game with the exact 2.6.25 Fabric client.
+- The in-game indicator is visible during recording. Tell other players before recording their voices and follow server rules.
+- A successful CI build verifies compilation and packaging only; it does not prove that microphone capture, received audio, or Android audio routing works at runtime.
+- Android system audio outside Simple Voice Chat is not captured by this mod.
 
 ## Credits and licensing
 
-The recording design was informed by the GPL-3.0 project [simple-voice-chat-recording](https://github.com/AnimalRacional/simple-voice-chat-recording) by owmiao and Nalien. This repository preserves the upstream copyright notice and GPL-3.0 license. This initial Fabric client implementation is a new integration and does not copy the original NeoForge implementation files.
+The recording design was informed by [simple-voice-chat-recording](https://github.com/AnimalRacional/simple-voice-chat-recording) by owmiao and Nalien. Its upstream GPL-3.0 notice is retained in this repository. This implementation is a new Fabric-side integration; any future code adapted from the upstream project must preserve its copyright notices and remain GPL-3.0 compliant.
