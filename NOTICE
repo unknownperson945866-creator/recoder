@@ -1,0 +1,10 @@
+This project was informed by the recording design in:
+
+simple-voice-chat-recording
+Copyright (c) 2025 owmiao, Nalien
+https://github.com/AnimalRacional/simple-voice-chat-recording
+
+That upstream project is licensed under GNU GPL version 3 or (at your option) any later version.
+Its copyright and license notice are preserved in LICENSE.
+
+The initial Fabric client-side capture and WAV timeline implementation in this repository is a new implementation and does not copy the upstream NeoForge source files. Any future adapted upstream code must retain its original notices and remain compliant with GPL-3.0.
