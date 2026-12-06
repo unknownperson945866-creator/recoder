@@ -18,13 +18,17 @@ public final class RecorderManager {
     }
 
     public static synchronized void start() throws IOException {
-        if (recorder != null && recorder.isOpen()) {
-            throw new IllegalStateException("Recording is already active");
+        if (recorder != null) {
+            if (recorder.isOpen()) {
+                throw new IllegalStateException("Recording is already active");
+            }
+            // Close and release a previous recorder if its writer failed.
+            recorder.close();
+            recorder = null;
         }
 
         Path folder = FabricLoader.getInstance().getGameDir().resolve("voice-recordings");
         Files.createDirectories(folder);
-
         Path output = folder.resolve(
                 "voicechat-" + LocalDateTime.now().format(FILE_TIME) + ".wav");
 
@@ -44,17 +48,14 @@ public final class RecorderManager {
 
     public static synchronized String stop() throws IOException {
         TimelineWavRecorder current = recorder;
-        if (current == null || !current.isOpen()) {
-            recorder = null;
+        if (current == null) {
             throw new IllegalStateException("No recording is active");
         }
 
         recorder = null;
         Path output = current.getOutput();
         current.close();
-
-        return FabricLoader.getInstance().getGameDir()
-                .relativize(output).toString();
+        return FabricLoader.getInstance().getGameDir().relativize(output).toString();
     }
 
     public static synchronized boolean isRecording() {
